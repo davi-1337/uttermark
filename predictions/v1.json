@@ -1,0 +1,512 @@
+{
+  "v2-bench-13-2-0": {
+    "text": "Se sobrar papel, imprima a cover só se houver tinta.",
+    "review": false,
+    "ms": 137.25591699994766
+  },
+  "v2-bench-01-2-0": {
+    "text": "Não disse que era impossível fazer rafting.",
+    "review": false,
+    "ms": 95.82124999997177
+  },
+  "v2-bench-10-1-1": {
+    "text": "Mix 3 bananas and 2 eggs.",
+    "review": false,
+    "ms": 103.10124999978143
+  },
+  "v2-bench-01-1-1": {
+    "text": "I didn't say rowing is impossible.",
+    "review": false,
+    "ms": 91.10054199982187
+  },
+  "v2-bench-17-1-0": {
+    "text": "I'm confirming the 3 pm inspection. See you there.",
+    "review": false,
+    "ms": 125.81254199994873
+  },
+  "v2-bench-11-2-0": {
+    "text": "O left pad tem 4 cm e o direito tem 7 cm. Era 5 cm.",
+    "review": false,
+    "ms": 165.20625000021028
+  },
+  "v2-bench-10-2-1": {
+    "text": "A misture 5 eggs e 3 bananas.",
+    "review": false,
+    "ms": 115.08295800013002
+  },
+  "v2-bench-01-0-1": {
+    "text": "Não disse que era impossível remar.",
+    "review": false,
+    "ms": 85.48387500013632
+  },
+  "v2-bench-12-2-0": {
+    "text": "Ligue o kettle. Enche o filtro depois.",
+    "review": false,
+    "ms": 114.16612499988332
+  },
+  "v2-bench-09-2-0": {
+    "text": "O rug fica no quarto. Evite a umidade. Abra as janelas. Evite o aspirador. Melhor deixar o rug na sala.",
+    "review": false,
+    "ms": 235.3113329995722
+  },
+  "v2-bench-11-0-0": {
+    "text": "A perna esquerda tem 4 cm e a direita tem 7 cm.",
+    "review": false,
+    "ms": 154.65329099970404
+  },
+  "v2-bench-06-0-1": {
+    "text": "Oxe, minha carteira?",
+    "review": false,
+    "ms": 96.2714170000254
+  },
+  "v2-bench-04-0-0": {
+    "text": "Tem gelo na estrada.",
+    "review": false,
+    "ms": 82.6731249999284
+  },
+  "v2-bench-08-1-1": {
+    "text": "The rate is 5% of the balance.",
+    "review": false,
+    "ms": 112.13745800023389
+  },
+  "v2-bench-15-2-0": {
+    "text": "A placa diz \"No parking\" aos domingos.",
+    "review": false,
+    "ms": 111.90112499980387
+  },
+  "v2-bench-06-2-0": {
+    "text": "Oxe, tu viu, meu mouse preto?",
+    "review": false,
+    "ms": 122.86020800002007
+  },
+  "v2-bench-10-2-0": {
+    "text": "Misture 3 eggs e 2 bananas.",
+    "review": false,
+    "ms": 118.63537499993981
+  },
+  "v2-bench-18-2-1": {
+    "text": "O discount foi de oito por cento.",
+    "review": false,
+    "ms": 101.24845800010007
+  },
+  "v2-bench-17-2-1": {
+    "text": "Oi, Oi, confirmo o checkup das 15h. Até lá.",
+    "review": false,
+    "ms": 170.56966600011947
+  },
+  "v2-bench-05-2-1": {
+    "text": "Ela tocou flauta no show.",
+    "review": false,
+    "ms": 110.52583299988328
+  },
+  "v2-bench-18-0-1": {
+    "text": "O desconto foi de oito por cento.",
+    "review": false,
+    "ms": 104.76462499991612
+  },
+  "v2-bench-02-2-1": {
+    "text": "A shipment may arrive in August.",
+    "review": false,
+    "ms": 85.67458299967257
+  },
+  "v2-bench-05-1-0": {
+    "text": "She played the flute in the choir.",
+    "review": false,
+    "ms": 90.43691699980627
+  },
+  "v2-bench-02-2-0": {
+    "text": "A shipment pode chegar em agosto.",
+    "review": false,
+    "ms": 89.37191699988034
+  },
+  "v2-bench-14-0-0": {
+    "text": "A bicicleta? Só que...",
+    "review": false,
+    "ms": 110.36412500016013
+  },
+  "v2-bench-09-2-1": {
+    "text": "O rug fica no quarto. Evite a umidade. Abra as janelas. Evite o aspirador. Melhor deixar o rug na sala.",
+    "review": false,
+    "ms": 244.333834000372
+  },
+  "v2-bench-16-2-0": {
+    "text": "No maxRetries em zero.",
+    "review": false,
+    "ms": 85.51124999985404
+  },
+  "v2-bench-05-1-1": {
+    "text": "She played the flute in the choir.",
+    "review": false,
+    "ms": 90.9641250000277
+  },
+  "v2-bench-03-2-0": {
+    "text": "O café do térreo não aceita gift cards virtuais.",
+    "review": false,
+    "ms": 115.30475000017759
+  },
+  "v2-bench-13-0-0": {
+    "text": "Se sobrar papel, imprima a capa só se houver tinta.",
+    "review": false,
+    "ms": 145.9402499999669
+  },
+  "v2-bench-03-2-1": {
+    "text": "O café do térreo aceita gift cards virtuais?",
+    "review": false,
+    "ms": 121.79387500009398
+  },
+  "v2-bench-10-1-0": {
+    "text": "Mix 3 bananas and 2 eggs.",
+    "review": false,
+    "ms": 105.37100000010469
+  },
+  "v2-bench-12-0-0": {
+    "text": "Ligue a chaleira só depois de encher o filtro.",
+    "review": false,
+    "ms": 131.0747090001314
+  },
+  "v2-bench-01-2-1": {
+    "text": "Não disse que era impossível fazer rafting.",
+    "review": false,
+    "ms": 98.22545800034277
+  },
+  "v2-bench-16-1-0": {
+    "text": "Set maxRetries to zero.",
+    "review": false,
+    "ms": 82.64474999987215
+  },
+  "v2-bench-03-0-1": {
+    "text": "O café do térreo aceita vale.",
+    "review": false,
+    "ms": 93.35574999977325
+  },
+  "v2-bench-06-2-1": {
+    "text": "Oxe viu. Meu mouse preto?",
+    "review": false,
+    "ms": 116.92987500009622
+  },
+  "v2-bench-18-0-0": {
+    "text": "O desconto foi de oito por cento.",
+    "review": false,
+    "ms": 104.00233299969841
+  },
+  "v2-bench-06-1-0": {
+    "text": "Did you see my wallet?",
+    "review": false,
+    "ms": 78.39400000011665
+  },
+  "v2-bench-02-1-0": {
+    "text": "The shipment may arrive in August.",
+    "review": false,
+    "ms": 83.89537499988364
+  },
+  "v2-bench-16-0-1": {
+    "text": "Defina maxRetries como zero.",
+    "review": false,
+    "ms": 89.29554099995585
+  },
+  "v2-bench-05-0-0": {
+    "text": "Ela fez tocar flauta no coral.",
+    "review": false,
+    "ms": 123.76474999973652
+  },
+  "v2-bench-12-1-1": {
+    "text": "Turn on the kettle only after filling the filter.",
+    "review": false,
+    "ms": 100.51295799985382
+  },
+  "v2-bench-12-0-1": {
+    "text": "Ligue a chaleira só depois de encher o filtro.",
+    "review": false,
+    "ms": 136.30000000011933
+  },
+  "v2-bench-00-0-0": {
+    "text": "O motorista já pagou o pedágio.",
+    "review": false,
+    "ms": 104.84037500009435
+  },
+  "v2-bench-03-1-0": {
+    "text": "Does the cafe downstairs accept vouchers?",
+    "review": false,
+    "ms": 84.67604199995549
+  },
+  "v2-bench-06-1-1": {
+    "text": "Did you see my wallet?",
+    "review": false,
+    "ms": 78.44241699967824
+  },
+  "v2-bench-08-1-0": {
+    "text": "The rate is 5% of the balance.",
+    "review": false,
+    "ms": 114.43558300015866
+  },
+  "v2-bench-05-0-1": {
+    "text": "Ela tocou flauta no coral.",
+    "review": false,
+    "ms": 113.71104199997717
+  },
+  "v2-bench-09-0-1": {
+    "text": "O tapete fica no quarto. Fica longe da umidade. Abra as janelas. Evite o aspirador. Melhor deixar o tapete na sala.",
+    "review": false,
+    "ms": 266.8485829999554
+  },
+  "v2-bench-03-0-0": {
+    "text": "O café do térreo aceita vale.",
+    "review": false,
+    "ms": 95.86554099996647
+  },
+  "v2-bench-01-0-0": {
+    "text": "Não disse que era impossível remar.",
+    "review": false,
+    "ms": 88.0949999996119
+  },
+  "v2-bench-09-1-0": {
+    "text": "The rug goes in the den. Keep it dry. Open the windows. Avoid vacuuming.",
+    "review": false,
+    "ms": 161.75083400003132
+  },
+  "v2-bench-02-0-0": {
+    "text": "A vacina chegar em agosto.",
+    "review": false,
+    "ms": 91.80704200025502
+  },
+  "v2-bench-18-2-0": {
+    "text": "O discount foi de oito por cento.",
+    "review": false,
+    "ms": 101.31012500005454
+  },
+  "v2-bench-00-0-1": {
+    "text": "O motorista já pagou o pedágio.",
+    "review": false,
+    "ms": 105.28549999980896
+  },
+  "v2-bench-07-2-0": {
+    "text": "O banner mede 32 metros.",
+    "review": false,
+    "ms": 107.1784169998864
+  },
+  "v2-bench-00-1-1": {
+    "text": "The driver has paid the toll.",
+    "review": false,
+    "ms": 82.68704199963395
+  },
+  "v2-bench-13-1-1": {
+    "text": "If there's paper left, print the cover only if there's ink.",
+    "review": false,
+    "ms": 139.48308399994858
+  },
+  "v2-bench-10-0-0": {
+    "text": "Misture 3 ovos e 2 bananas.",
+    "review": false,
+    "ms": 123.46999999999753
+  },
+  "v2-bench-07-1-0": {
+    "text": "The mural measures 32 meters.",
+    "review": false,
+    "ms": 102.95354199979556
+  },
+  "v2-bench-16-1-1": {
+    "text": "Set maxRetries to zero.",
+    "review": false,
+    "ms": 84.66808399998627
+  },
+  "v2-bench-00-2-0": {
+    "text": "O driver já pagou o pedágio.",
+    "review": false,
+    "ms": 99.16933300019082
+  },
+  "v2-bench-00-2-1": {
+    "text": "O driver já pagou o pedágio.",
+    "review": false,
+    "ms": 98.65395799988619
+  },
+  "v2-bench-14-2-0": {
+    "text": "Pensei em vender a bike vermelha, só que...",
+    "review": false,
+    "ms": 137.90100000005623
+  },
+  "v2-bench-04-1-0": {
+    "text": "There's ice on the road.",
+    "review": false,
+    "ms": 83.23970800029201
+  },
+  "v2-bench-06-0-0": {
+    "text": "Oxe, minha carteira?",
+    "review": false,
+    "ms": 100.54412499994214
+  },
+  "v2-bench-12-2-1": {
+    "text": "Ligue a kettle a encher o filtro.",
+    "review": false,
+    "ms": 118.105249999644
+  },
+  "v2-bench-07-0-1": {
+    "text": "O mural mede 32 metros.",
+    "review": false,
+    "ms": 113.2747090000521
+  },
+  "v2-bench-17-2-0": {
+    "text": "O checkup das 15h. Até lá.",
+    "review": false,
+    "ms": 133.90479200006666
+  },
+  "v2-bench-05-2-0": {
+    "text": "Ela tocou flauta no show.",
+    "review": false,
+    "ms": 119.57199999960721
+  },
+  "v2-bench-10-0-1": {
+    "text": "É, misture 3 bananas e 2 ovos.",
+    "review": false,
+    "ms": 136.79012499960663
+  },
+  "v2-bench-02-1-1": {
+    "text": "The shipment may arrive in August.",
+    "review": false,
+    "ms": 88.0109579998134
+  },
+  "v2-bench-08-0-0": {
+    "text": "A tarifa é 5% do saldo.",
+    "review": false,
+    "ms": 119.6810420001384
+  },
+  "v2-bench-00-1-0": {
+    "text": "The driver has paid the toll.",
+    "review": false,
+    "ms": 87.7117919999364
+  },
+  "v2-bench-16-2-1": {
+    "text": "No client, maxRetries em zero.",
+    "review": false,
+    "ms": 98.00954100001036
+  },
+  "v2-bench-13-2-1": {
+    "text": "Se sobrar papel, imprima a cover só se houver tinta.",
+    "review": false,
+    "ms": 149.3839999998272
+  },
+  "v2-bench-15-1-0": {
+    "text": "The sign says \"no parking\".",
+    "review": false,
+    "ms": 88.33891699987362
+  },
+  "v2-bench-07-2-1": {
+    "text": "O banner mede 32 metros.",
+    "review": false,
+    "ms": 110.89949999995952
+  },
+  "v2-bench-11-1-0": {
+    "text": "The left leg is 4 cm and the right leg is 7 cm. It was 5 cm.",
+    "review": false,
+    "ms": 182.12183299965545
+  },
+  "v2-bench-01-1-0": {
+    "text": "I didn't say rowing was impossible.",
+    "review": false,
+    "ms": 97.01920799989239
+  },
+  "v2-bench-09-0-0": {
+    "text": "O tapete fica na sala. Fica longe da umidade. Abra as janelas. Evite o aspirador. Melhor deixar o tapete na sala.",
+    "review": false,
+    "ms": 264.55254199981937
+  },
+  "v2-bench-17-0-1": {
+    "text": "Boa tarde! Confirmo a vistoria das 15h. Até lá.",
+    "review": false,
+    "ms": 169.27545799990185
+  },
+  "v2-bench-09-1-1": {
+    "text": "The rug goes in the den. Keep it dry. Open the windows. Avoid vacuuming.",
+    "review": false,
+    "ms": 161.8081249998795
+  },
+  "v2-bench-02-0-1": {
+    "text": "A vacina chegar em agosto.",
+    "review": false,
+    "ms": 91.75425000012183
+  },
+  "v2-bench-18-1-1": {
+    "text": "The discount was eight percent.",
+    "review": false,
+    "ms": 82.24925000013172
+  },
+  "v2-bench-16-0-0": {
+    "text": "Defina maxRetries como zero.",
+    "review": false,
+    "ms": 91.95991699971273
+  },
+  "v2-bench-04-2-0": {
+    "text": "Tem gelo na highway.",
+    "review": false,
+    "ms": 80.46008299970708
+  },
+  "v2-bench-08-2-1": {
+    "text": "A rate é 5% do saldo.",
+    "review": false,
+    "ms": 126.77208300010534
+  },
+  "v2-bench-07-0-0": {
+    "text": "O mural mede 32 metros.",
+    "review": false,
+    "ms": 119.01674999990064
+  },
+  "v2-bench-18-1-0": {
+    "text": "The discount was eight percent.",
+    "review": false,
+    "ms": 83.22966700006873
+  },
+  "v2-bench-15-0-0": {
+    "text": "A placa diz \"Proibido estacionar\".",
+    "review": false,
+    "ms": 115.31274999970265
+  },
+  "v2-bench-08-2-0": {
+    "text": "A rate é 5% do saldo.",
+    "review": false,
+    "ms": 115.93483400019977
+  },
+  "v2-bench-07-1-1": {
+    "text": "The mural measures 32 meters.",
+    "review": false,
+    "ms": 137.63866699991922
+  },
+  "v2-bench-03-1-1": {
+    "text": "Does the cafe downstairs accept vouchers?",
+    "review": false,
+    "ms": 96.95133300010639
+  },
+  "v2-bench-17-1-1": {
+    "text": "I'm confirming the 3 pm inspection. See you there.",
+    "review": false,
+    "ms": 178.447208000307
+  },
+  "v2-bench-13-1-0": {
+    "text": "If there's paper left, print the cover only if there's ink.",
+    "review": false,
+    "ms": 206.60262499995952
+  },
+  "v2-bench-13-0-1": {
+    "text": "Se sobrar papel, imprima a capa só se houver tinta.",
+    "review": false,
+    "ms": 582.6859170001626
+  },
+  "v2-bench-08-0-1": {
+    "text": "A tarifa é 5% do saldo.",
+    "review": false,
+    "ms": 850.3124170001684
+  },
+  "v2-bench-17-0-0": {
+    "text": "Boa tarde. Confirmo a vistoria das 15h. Até lá.",
+    "review": false,
+    "ms": 476.6070830000899
+  },
+  "v2-bench-12-1-0": {
+    "text": "Turn on the kettle only after filling the filter.",
+    "review": false,
+    "ms": 285.9747080001398
+  },
+  "v2-bench-14-1-0": {
+    "text": "I considered selling my bike, except…",
+    "review": false,
+    "ms": 201.11883300023692
+  }
+}

@@ -1,3 +1,5 @@
 * text=auto eol=lf
 data/bench.jsonl -text
 predictions/*.json -text
+data/de.jsonl -text
+predictions-de/*.json -text

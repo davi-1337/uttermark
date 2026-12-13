@@ -2,7 +2,7 @@
   "identity": {
     "name": "Copy input",
     "method": "Return the input unchanged. Never request review.",
-    "source": "https://github.com/davi-1337/ditabench",
+    "source": "https://github.com/davi-1337/uttermark",
     "revision": "1.0.0",
     "hardware": "No inference",
     "sha256": "023aa00736a70499f193a009c8c10d5a2d5907c62a6248371b9dc0303c50cb76"
@@ -46,5 +46,69 @@
     "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
     "method": "Deterministic first admissible edit plus B percent rule. Both classifiers bypassed. Swift 6.3.3, -O.",
     "sha256": "7ef7831a9ecef6142360049d158e0faa04613a5c467862216c1bede9f0cb51a5"
+  },
+  "direct": {
+    "name": "DizFIO direct LoRA",
+    "source": "https://github.com/davi-1337/nexo-model/tree/1a63c05b58470395b9057362299540438fa2fe2d",
+    "revision": "08d63182f82165efcbe1a746a6ac6b4dcc91f8e1e8ee13393b18b10c339ab819",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, training prompt on Qwen2.5 1.5B + local LoRA.",
+    "sha256": "f3d8fb8b4fd98668cfa46255914f0ed6ec44db6457e83202c21408401646f52e"
+  },
+  "refiner": {
+    "name": "AgenticASR Refiner",
+    "source": "https://huggingface.co/Andrew0425/AgenticASR-Refiner/tree/e41ca3654e2fc325f4e015b9127763d4b5ded5b8",
+    "revision": "e41ca3654e2fc325f4e015b9127763d4b5ded5b8",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, shared two-example editing prompt, non-thinking. Standalone text refiner only, no speech agent.",
+    "sha256": "95f20db33c2a0358223e699eb656dacd62e4c9192019b8d1ea45bee7fd33bb1e"
+  },
+  "q35": {
+    "name": "Qwen3.5 0.8B",
+    "source": "https://huggingface.co/mlx-community/Qwen3.5-0.8B-4bit/tree/da28692b5f139cb0ec58a356b437486b7dac7462",
+    "revision": "da28692b5f139cb0ec58a356b437486b7dac7462",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, shared two-example editing prompt, non-thinking.",
+    "sha256": "65524bdab0b9d75177d1d37d60b4bcc6c4d813a83e9a51e2532a18c718ec1b9b"
+  },
+  "targeted": {
+    "name": "DizFIO targeted LoRA",
+    "source": "https://github.com/davi-1337/nexo-model/tree/1a63c05b58470395b9057362299540438fa2fe2d",
+    "revision": "7222ace71040b946a820b6c4e53999cd78d18dd158efded5174e6b294274e21c",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, training prompt on Qwen2.5 1.5B + local LoRA.",
+    "sha256": "d2aa847f10aae31f31067c6e0cd6e3a8b67153197922935a9336e69b12c1afe4"
+  },
+  "v1": {
+    "name": "Nexo-1 v1 LoRA",
+    "source": "https://huggingface.co/davia1337/Nexo-1/tree/ecd11cbf746f84e8aabf2300ff4047214c803f4f",
+    "revision": "c9fe0e1ea614da475e770b8edc32a2ea442534d385ab7d5bbb7403e671f230b6",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, training prompt on Qwen2.5 1.5B + local LoRA.",
+    "sha256": "a72c2a361e09fc4631ef0b773c54ea926fc6c6f9ec7582f78ae3a6ed763173a6"
+  },
+  "q25": {
+    "name": "Qwen2.5 1.5B Instruct",
+    "source": "https://huggingface.co/mlx-community/Qwen2.5-1.5B-Instruct-4bit/tree/8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, shared two-example editing prompt, non-thinking.",
+    "sha256": "6ee27965f13ebf80b39f07ec244b76bcce34deb354ec5dd1aac00902dd7a1c75"
+  },
+  "q3": {
+    "name": "Qwen3 1.7B",
+    "source": "https://huggingface.co/mlx-community/Qwen3-1.7B-4bit/tree/3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+    "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, shared two-example editing prompt, non-thinking.",
+    "sha256": "7c5eb46ba33da10095b0bb3f7d3d9b980aab43e416dd9453569caffd450fac40"
+  },
+  "smol": {
+    "name": "SmolLM3 3B",
+    "source": "https://huggingface.co/mlx-community/SmolLM3-3B-4bit/tree/d3a7e0594d6642dbcfb7d149bed8b0bdf49f95ce",
+    "revision": "d3a7e0594d6642dbcfb7d149bed8b0bdf49f95ce",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, shared two-example editing prompt, non-thinking. Template date fixed to 13 December 2026.",
+    "sha256": "465e405679bd1607aeb6fd6a7f58d2831027b358787ca6be795be9c8b11b67c6"
   }
 }

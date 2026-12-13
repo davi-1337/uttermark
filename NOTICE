@@ -1,4 +1,4 @@
-DitaBench, 2026. Code licensed under Apache-2.0.
+UtterMark, 2026. Code licensed under Apache-2.0.
 The scorer adapts Nexo model lab's bench2.py at ad9e5991a9b40955f56765f3f2aab4e902664076.
 https://github.com/davi-1337/nexo-model/blob/ad9e5991a9b40955f56765f3f2aab4e902664076/bench2.py
 
@@ -10,3 +10,6 @@ https://huggingface.co/datasets/davia1337/NexoBench/tree/18ffccd84f038a71e4def14
 
 The prediction files record local editor responses to those synthetic inputs.
 Model rights remain with their respective authors. No weights are bundled.
+
+data/de.jsonl contains original synthetic UtterMark DE v1 examples under CC0-1.0.
+See data/LICENSE for the dedication covering both data files.

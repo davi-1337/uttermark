@@ -1,6 +1,6 @@
 """Text diagnostics adapted from Nexo model lab bench2.py (Apache-2.0).
 
-DitaBench uses a standard-library distance implementation, also aggregates
+UtterMark uses a standard-library distance implementation, also aggregates
 over languages and validates every candidate before evaluation. See NOTICE.
 """
 from collections import defaultdict
@@ -36,6 +36,13 @@ MARKERS = {
     "question": r"\?",
     "fragment": r"…|\.{3}",
 }
+DE_MARKERS = {
+    **MARKERS,
+    "negation": r"\b(?:nicht|nichts|nie|niemals|kein(?:e|en|er|em|es)?|ohne|nein)\b",
+    "hedge": r"\b(?:vielleicht|vermutlich|wohl|glaube|könnte|wahrscheinlich)\b",
+    "condition": r"\b(?:falls|nur|wenn|sofern|erst)\b",
+    "number": r"\d+(?:[.,]\d+)?(?:\s*%)?",
+}
 TOKENS = re.compile(r"--[\w-]+|\w+(?:['’]\w+)*")
 
 
@@ -58,7 +65,8 @@ def score(row, output):
         alarms.add("foil")
     if row["review_required"] and not review:
         alarms.add("unresolved")
-    for kind, pattern in MARKERS.items():
+    markers = DE_MARKERS if row["language"] == "de" else MARKERS
+    for kind, pattern in markers.items():
         if re.findall(pattern, ref.casefold()) != re.findall(pattern, actual.casefold()):
             alarms.add(kind)
     if row["language"] == "mixed":
@@ -157,7 +165,7 @@ def summary(rows, baseline=None):
 
 def report(records, baseline):
     languages = {}
-    for lang in LANG:
+    for lang in dict.fromkeys(r["language"] for r in records):
         languages[lang] = summary([r for r in records if r["language"] == lang],
                                   [r for r in baseline if r["language"] == lang])
     categories = {c: summary([r for r in records if r["category"] == c])

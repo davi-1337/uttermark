@@ -1,5 +1,7 @@
 """Run these offline with python3 -m unittest -v."""
 from collections import Counter
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import subprocess
@@ -7,7 +9,7 @@ import sys
 import tempfile
 import unittest
 
-import ditabench as db
+import uttermark as db
 from scoring import LANG, distance, paired, scores, summary
 
 
@@ -24,6 +26,23 @@ class Benchmark(unittest.TestCase):
                             and r["audio"] is None and not r["revisions"] for r in self.rows))
         for line, row in zip(db.inputs(self.rows), self.rows, strict=True):
             self.assertEqual(line, {"id": row["id"], "verbatim": row["verbatim"]})
+
+    def test_independent_german_track(self):
+        german = db.dataset(db.DE_DATA, db.DE_DIGEST)
+        self.assertEqual(len(german), 34)
+        self.assertEqual({r["language"] for r in german}, {"de"})
+        self.assertEqual(len({r["group"] for r in german}), 19)
+        for field in ("id", "group", "verbatim"):
+            self.assertFalse({r[field] for r in german} & {r[field] for r in self.rows})
+        with self.assertRaises(ValueError):
+            scores(german, self.copy)
+        control = summary(scores(german, db.identity(german)))
+        self.assertEqual((control["clean"], control["repairs"], control["needs_review"]), (11, 8, 1))
+        for field, alarms in [("alternatives", 0), ("negatives", 34)]:
+            outputs = {r["id"]: dict(text=r[field][0], review=r["review_required"]) for r in german}
+            self.assertEqual(summary(scores(german, outputs))["alarms"], alarms)
+        report = db.published(german, german=True)
+        self.assertEqual(db.encode(report).encode(), (db.ROOT / "results-de.json").read_bytes())
 
     def test_unicode_distance(self):
         self.assertEqual(distance("café", "cafe"), 1)
@@ -85,10 +104,33 @@ class Benchmark(unittest.TestCase):
             file.write_bytes(db.DATA.read_bytes() + b" ")
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 db.dataset(file)
-            run = subprocess.run([sys.executable, str(db.ROOT / "ditabench.py"), "score",
+            run = subprocess.run([sys.executable, str(db.ROOT / "uttermark.py"), "score",
                                   str(file), "--frozen", "0" * 64], capture_output=True)
             self.assertEqual(run.returncode, 2)
             self.assertIn(b"SHA-256 mismatch", run.stderr)
+
+    def test_readme_matches_frozen_tables(self):
+        readme = (db.ROOT / "README.md").read_text(encoding="utf-8")
+        for suffix in ("", "-de"):
+            result = db.decode((db.ROOT / ("results" + suffix + ".json")).read_bytes())
+            rendered = StringIO()
+            with redirect_stdout(rendered):
+                db.table(result)
+            self.assertIn(rendered.getvalue(), readme)
+
+    def test_cli_comparison(self):
+        path = db.PREDICTIONS / "dizfio-b.json"
+        baseline = db.PREDICTIONS / "all-edits-b.json"
+        manifest = db.decode((db.ROOT / "systems.json").read_bytes())
+        run = subprocess.run(
+            [sys.executable, str(db.ROOT / "uttermark.py"), "score", str(path),
+             "--frozen", manifest[path.stem]["sha256"], "--baseline", str(baseline),
+             "--baseline-sha", manifest[baseline.stem]["sha256"], "--details"],
+            capture_output=True, check=True)
+        report = db.decode(run.stdout)
+        self.assertEqual(len(report["details"]), 102)
+        self.assertEqual(report["overall"]["paired"], dict(groups=19, low=0, high=0, delta=0))
+        self.assertEqual(report["overall"]["missed_review"], 0)
 
     def test_frozen_leaderboard(self):
         computed = db.published(self.rows)
