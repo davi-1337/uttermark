@@ -1,0 +1,12 @@
+DitaBench, 2026. Code licensed under Apache-2.0.
+The scorer adapts Nexo model lab's bench2.py at ad9e5991a9b40955f56765f3f2aab4e902664076.
+https://github.com/davi-1337/nexo-model/blob/ad9e5991a9b40955f56765f3f2aab4e902664076/bench2.py
+
+Nexo model lab, 2026
+Original code under Apache-2.0. Original synthetic data under CC0-1.0.
+
+data/bench.jsonl is an unmodified NexoBench v2 test split under CC0-1.0.
+https://huggingface.co/datasets/davia1337/NexoBench/tree/18ffccd84f038a71e4def1454c243b9c95458165
+
+The prediction files record local editor responses to those synthetic inputs.
+Model rights remain with their respective authors. No weights are bundled.
