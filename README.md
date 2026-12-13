@@ -1,5 +1,7 @@
 # UtterMark
 
+[Interactive results](https://uttermark.davi.fly/?lang=en) · [Hugging Face](https://huggingface.co/spaces/davia1337/UtterMark)
+
 [Português do Brasil](docs/README.pt-BR.md) · [Deutsch](docs/README.de.md) · [Protocol](docs/protocol.md) · [Raw results](results.json) · [German results](results-de.json)
 
 > The rug goes in the bedroom. Keep it dry. Open the windows. Avoid vacuuming. Better put the rug in the den.
@@ -123,3 +125,14 @@ The [targeted adapter](predictions-de/targeted.json) fixed six of those eight co
 These scores are useful for inspecting individual failures. Nineteen synthetic scenario families per track give little evidence about new speakers, recognition errors or time saved. The [protocol](docs/protocol.md) describes the data, prompts, timing, uncertainty and limitations. The [source manifest](systems.json) identifies each configuration. Frozen outputs let you reproduce the comparisons even for experimental weights that stayed local.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Apache-2.0 code](LICENSE) · [CC0 data](data/LICENSE) · [Notices](NOTICE)
+
+## Run the website locally
+
+Run these commands at the repository root. The builder verifies the source digests before it packages cases and outputs for the browser.
+
+```sh
+python3 site/build.py
+python3 -m http.server 8080 --bind 127.0.0.1 --directory site/public
+```
+
+Open [localhost](http://127.0.0.1:8080/). The language picker translates the interface. The tabs switch the test inputs. Choose a system name to inspect actual responses alongside the references. Click a column header to sort. The site contains the text outputs and precomputed scores. It runs entirely in the browser.

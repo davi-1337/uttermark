@@ -1,5 +1,7 @@
 # UtterMark
 
+[Ranking interativo](https://uttermark.davi.fly/?lang=pt) · [Hugging Face](https://huggingface.co/spaces/davia1337/UtterMark)
+
 [English](../README.md) · [Deutsch](README.de.md) · [Protocolo em inglês](protocol.md)
 
 O que o editor faz quando você corrige uma frase no meio do ditado?

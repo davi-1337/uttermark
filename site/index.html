@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UtterMark · Dictation editing benchmark</title>
+<meta name="description" content="Compare local dictation editors across Brazilian Portuguese, English, German and code-switched text. Read every output and reproduce every score.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="ui.js"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+<a href="./" class="brand"><img src="mark.svg" alt="" width="35" height="35">UtterMark</a>
+<nav><a id="guide" href="https://github.com/davi-1337/uttermark">GitHub ↗</a>
+<select id="locale" aria-label="Language · Idioma · Sprache"><option value="en">English</option><option value="pt">Português</option><option value="de">Deutsch</option></select></nav>
+</div></header>
+<main class="wrap">
+<section class="intro"><div>
+<div class="kicker" id="kicker"></div>
+<h1 id="title"></h1><p id="lede"></p>
+</div><div id="art" aria-hidden="true"></div></section>
+<section aria-labelledby="ranking">
+<div class="bar split"><h2 id="ranking"></h2><div id="tabs" class="tabs"></div></div>
+<div id="stats" aria-live="polite"></div>
+<div class="sheet"><table><thead><tr id="head"></tr></thead><tbody id="scores"></tbody></table></div>
+<div id="explain"></div>
+</section>
+<section id="examples">
+<div class="bar split"><h2 id="look"></h2><div class="pager"><button id="prev">←</button><span id="counter"></span><button id="next">→</button></div></div>
+<div class="sample"><div class="bar split"><select id="system"></select><span id="sampleMeta"></span></div>
+<dl id="example"></dl><div id="compare"></div><a id="source"></a></div>
+</section>
+<section class="how">
+<h2 id="how"></h2><div><p id="method"></p><p id="limit"></p>
+<a id="protocol" href="https://github.com/davi-1337/uttermark/blob/main/docs/protocol.md"></a>
+<a id="data" href="bench.json" download></a></div>
+</section>
+</main><footer class="wrap bar"><b>UtterMark</b><span>v1.0 · 2026-12-13 · Apple M4 Pro</span></footer>
+</body></html>

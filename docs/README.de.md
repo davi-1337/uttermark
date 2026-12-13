@@ -1,5 +1,7 @@
 # UtterMark
 
+[Interaktive Ergebnisse](https://uttermark.davi.fly/?lang=de) · [Hugging Face](https://huggingface.co/spaces/davia1337/UtterMark)
+
 [English](../README.md) · [Português do Brasil](README.pt-BR.md) · [Messverfahren auf Englisch](protocol.md)
 
 > Wir treffen uns an Gleis 4, nein, Gleis 9.
