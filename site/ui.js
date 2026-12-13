@@ -45,7 +45,9 @@ const codes=["core","pt-BR","en","mixed","de"];
 const query = new URLSearchParams(location.search);
 let lang=[query.get("lang"),navigator.language.slice(0,2),"en"].find(x=>Object.hasOwn(locales,x));
 let track=codes.includes(query.get("track")) ? query.get("track") : "core";
-let items, systems, current=null, position=0, sort=1, ascending=true, generation=0;
+let items, systems, current=null, position=0, sort=1, ascending=true;
+const datasets=new Map();
+const dataFile=()=>track==="de"?"de.json":"bench.json";
 const tr=()=>locales[lang];
 const el=(name,txt)=>{const e=document.createElement(name);if(txt!==undefined)e.textContent=txt;return e};
 const title=r=>tr().models[r.id]||r.name;
@@ -95,8 +97,8 @@ function table(){
   $("scores").append(row);
  });
 }
-async function load(){
- const id=++generation,d=tr();
+function load(){
+ const d=tr();
  document.documentElement.lang=lang==="pt"?"pt-BR":lang;
  document.title="UtterMark · "+d.kicker;
  $("locale").value=lang;
@@ -107,12 +109,16 @@ async function load(){
  codes.forEach((code,i)=>{const b=el("button",d.tabs[i]);b.setAttribute("aria-pressed",String(code===track));
   b.onclick=()=>{track=code;position=0;current=null;sort=1;ascending=true;load()};$("tabs").append(b)});
  try{history.replaceState(null,"","?lang="+lang+"&track="+track)}catch{}
- const file=track==="de"?"de.json":"bench.json";
+ const file=dataFile(),info=datasets.get(file);
  $("data").href=file;
- const res=await fetch(file);
- if(!res.ok)throw Error(res.status);
- const info=await res.json();
- if(id!==generation)return;
+ // During a slow track switch no previous row or pager may use the new metrics.
+ $("examples").hidden=!info;
+ if(!info){
+  $("head").replaceChildren();
+  $("scores").replaceChildren();
+  $("stats").textContent=info===null?d.error:"…";
+  return;
+ }
  systems=info.systems;
  items=info.examples.map((c,i)=>({c,i})).filter(x=>track==="core"||x.c.language===track);
  $("stats").textContent=[systems.length+" "+d.counts[0],items.length+" "+d.counts[1],info.groups+" "+d.counts[2],d.counts[track==="de"?4:3]].join("  ·  ");
@@ -136,4 +142,11 @@ for(let i=0;i<48;i++){
  Object.entries({x:3+i*6.2,y:76-h/2,width:4,height:h,rx:2,fill:i>28?"#77aa37":"#14634c"}).forEach(([a,v])=>r.setAttribute(a,v));wave.append(r);
 }
 $("art").append(wave);
-load().catch(()=>{$("stats").textContent=tr().error});
+load();
+// Fetch each static track once. A delayed response only updates its own view.
+for(const file of ["bench.json","de.json"]){
+ fetch(file).then(res=>res.ok?res.json():null).catch(()=>null).then(info=>{
+  datasets.set(file,info);
+  if(file===dataFile())load();
+ });
+}
