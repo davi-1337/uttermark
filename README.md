@@ -78,6 +78,7 @@ Lower mean character distance is better. Each language column shows the same met
 | DizFIO direct LoRA | 0.1632 | 0.1614 | 0.1472 | 0.1811 | 61/102 | 15/24 | 6/33 | 3/3 | 105.93 |
 | Nexo-1 v1 LoRA | 0.2004 | 0.2269 | 0.1676 | 0.2066 | 44/102 | 14/24 | 19/33 | 3/3 | 110.71 |
 | Nexo native | 0.2021 | 0.1921 | 0.2118 | 0.2024 | 69/102 | 12/24 | 0/33 | 3/3 | 1.25 |
+| DizFIO D (experimental, EN) | 0.2377 | 0.2292 | 0.1908 | 0.2931 | 44/102 | 7/24 | 8/33 | 3/3 | 154.91 |
 | Copy input | 0.3271 | 0.3279 | 0.3166 | 0.3368 | 33/102 | 0/24 | 0/33 | 3/3 | n/a |
 | Qwen3.5 0.8B | 0.3622 | 0.3360 | 0.4000 | 0.3504 | 25/102 | 0/24 | 8/33 | 3/3 | 82.99 |
 | SmolLM3 3B | 0.3807 | 0.3765 | 0.3055 | 0.4600 | 22/102 | 3/24 | 15/33 | 3/3 | 319.91 |
@@ -85,6 +86,8 @@ Lower mean character distance is better. Each language column shows the same met
 | Qwen2.5 1.5B Instruct | 0.4545 | 0.3788 | 0.5327 | 0.4519 | 16/102 | 1/24 | 21/33 | 3/3 | 187.06 |
 | AgenticASR Refiner | 0.4749 | 0.4028 | 0.1019 | 0.9199 | 35/102 | 5/24 | 14/33 | 3/3 | 100.77 |
 <!-- /core -->
+
+The [released DizFIO D](https://huggingface.co/davia1337/DizFIO) is an experimental English adapter. It matched 24/34 English texts and preserved all 11 clean English inputs. The same settings gave 11/34 matches in Portuguese and 9/34 on mixed messages. In [case v2-bench-03-0-0](predictions/dizfio-d.json), it changed “O café do térreo aceita vale?” to “O café do térreo aceita vale.” A single character turned a question into a statement. See the [D inference settings](docs/protocol.md#dizfio-d) for its distinct token budget.
 
 The six extra matches from DizFIO A to B all came from one scenario. Writing “eight percent” as “8%” fixed two variants in each language. **Turning off both learned decisions while keeping the percentage rule gave exactly the same text on all 102 cases.** B did flag the three ambiguous messages. Those three belong to one family. The public examples influenced development.
 
@@ -106,6 +109,7 @@ The [targeted adapter](predictions-de/targeted.json) fixed six of those eight co
 <!-- german -->
 | Editor | Mean | Exact | Repairs | Clean changed | Review missed | Median ms |
 |---|---:|---:|---:|---:|---:|---:|
+| DizFIO D (experimental, EN) | 0.0795 | 24/34 | 6/8 | 2/11 | 1/1 | 160.04 |
 | DizFIO targeted LoRA | 0.1046 | 24/34 | 6/8 | 3/11 | 1/1 | 118.55 |
 | DizFIO direct LoRA | 0.1192 | 22/34 | 6/8 | 4/11 | 1/1 | 110.98 |
 | Qwen2.5 1.5B Instruct | 0.1411 | 23/34 | 6/8 | 3/11 | 1/1 | 153.56 |
@@ -121,6 +125,15 @@ The [targeted adapter](predictions-de/targeted.json) fixed six of those eight co
 | Qwen3.5 0.8B | 0.3063 | 12/34 | 0/8 | 0/11 | 1/1 | 88.81 |
 | AgenticASR Refiner | 1.0915 | 10/34 | 1/8 | 4/11 | 1/1 | 102.95 |
 <!-- /german -->
+
+The [D adapter](predictions-de/dizfio-d.json) also guessed six chairs. It tied the targeted adapter on exact matches and had the lowest observed mean distance. The paired difference against the targeted adapter was −0.0251 with a 95% family bootstrap interval of [−0.0697, 0.0080]. That interval includes zero. You can recompute it with the following command.
+
+```sh
+candidate=predictions-de/dizfio-d.json
+baseline=predictions-de/targeted.json
+python3 uttermark.py --track de score "$candidate" --frozen "$(python3 uttermark.py digest "$candidate")" \
+  --baseline "$baseline" --baseline-sha "$(python3 uttermark.py digest "$baseline")"
+```
 
 These scores are useful for inspecting individual failures. Nineteen synthetic scenario families per track give little evidence about new speakers, recognition errors or time saved. The [protocol](docs/protocol.md) describes the data, prompts, timing, uncertainty and limitations. The [source manifest](systems.json) identifies each configuration. Frozen outputs let you reproduce the comparisons even for experimental weights that stayed local.
 

@@ -59,6 +59,8 @@ Der [gezielt angepasste DizFIO-Adapter](../predictions-de/targeted.json) setzte 
 
 > Für die Bühne brauchen wir 6 Stühle und 3 Tische.
 
+Der experimentelle englische Adapter [DizFIO D](https://huggingface.co/davia1337/DizFIO) lieferte im Bühnenbeispiel dieselbe Antwort. Er traf ebenfalls 24 von 34 deutschen Referenztexten und löste sechs der acht Korrekturen. Der mittlere Zeichenabstand war bei D am kleinsten. Das 95%-Intervall für den Unterschied zum gezielt angepassten Adapter reicht von −0,0697 bis 0,0080 und schließt null ein.
+
 ## Ergebnisse lesen
 
 Je kleiner der mittlere Zeichenabstand, desto besser. *Exact* zählt vollständig übereinstimmende Texte, *Repairs* vollständig umgesetzte Korrekturen. *Clean changed* erfasst unnötige Änderungen. *Review missed* zählt unterlassene Rückfragen. Die Zeitmessung beginnt beim vorliegenden Text. Sprachaufnahme und Erkennung sind darin nicht enthalten.

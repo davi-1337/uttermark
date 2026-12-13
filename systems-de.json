@@ -110,5 +110,13 @@
     "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
     "method": "MLX-LM 0.32.2, int4, greedy, 96 new tokens, shared two-example editing prompt, non-thinking. Template date fixed to 13 December 2026.",
     "sha256": "9a92fcb8a904ae562655551361a3072bc484cde2385d88ed49753037d3447639"
+  },
+  "dizfio-d": {
+    "name": "DizFIO D (experimental, EN)",
+    "source": "https://huggingface.co/davia1337/DizFIO",
+    "revision": "c822f6cb0f95de2dd76b9c5321e0188fd445808d",
+    "hardware": "Apple M4 Pro, 24 GiB, macOS 26.7, arm64",
+    "sha256": "15eb3de381f2c1d63375e1d937442d1926f48293e897f8b97c9d600ef6b05b4e",
+    "method": "Released English LoRA on Qwen2.5 1.5B int4. MLX-LM 0.32.2, greedy batch one, D training prompt, max(384, prompt tokens + 128), no review."
   }
 }

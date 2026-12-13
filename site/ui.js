@@ -12,7 +12,7 @@ const locales = {
   how:"How to read the scores",method:"Each system sees the same synthetic transcripts. We compare its output with the closest accepted reference, divide the character edit distance by the length of that reference and average across texts. The interval below each example compares the selected system with copying the input, resampling scenario families.",
   limit:"The core set includes Brazilian Portuguese, English and mixed messages. German has its own test set. Some edits were developed after inspecting public examples. These results measure text editing only. They do not establish speech accuracy, safety or a world ranking.",
   protocol:"Read the protocol",data:"Download results",delta:"Difference from copying · 95% interval",error:"Unable to load data. Reload the page.",units:"pp",
-  models: {identity:"Copy input","all-edits":"All admissible edits","all-edits-b":"All edits + percent rule",native:"Nexos native"}
+  models: {identity:"Copy input","dizfio-d":"DizFIO D (experimental, EN)","all-edits":"All admissible edits","all-edits-b":"All edits + percent rule",native:"Nexos native"}
  },
  pt: {
   kicker:"Avaliação aberta  /  edição de ditado",title:"O que muda depois que você fala?",
@@ -25,7 +25,7 @@ const locales = {
   how:"Como ler os resultados",method:"Todos os sistemas recebem as mesmas transcrições sintéticas. Para cada texto, medimos quantos caracteres precisam mudar para chegar à referência aceita mais próxima, dividimos pelo tamanho da referência e calculamos a média. O intervalo abaixo do exemplo compara o sistema à cópia da entrada por reamostragem de famílias de cenários.",
   limit:"O conjunto principal inclui português brasileiro, inglês e mensagens mistas. Avaliamos o alemão à parte. Alguns ajustes foram desenvolvidos após inspecionar exemplos públicos. A avaliação mede apenas edição de texto. Ela não atesta precisão de voz, segurança ou posição em um ranking mundial.",
   protocol:"Ler o protocolo",data:"Baixar resultados",delta:"Diferença para a cópia · intervalo de 95%",error:"Não foi possível carregar os dados. Recarregue a página.",units:"p.p.",
-  models:{identity:"Copiar entrada","all-edits":"Todas as edições válidas","all-edits-b":"Edições + regra de porcentagem",native:"Nexos nativo"}
+  models:{identity:"Copiar entrada","dizfio-d":"DizFIO D (experimental, inglês)","all-edits":"Todas as edições válidas","all-edits-b":"Edições + regra de porcentagem",native:"Nexos nativo"}
  },
  de: {
   kicker:"Offener Test  /  Diktatbearbeitung",title:"Was ändert sich nach dem Diktat?",
@@ -38,7 +38,7 @@ const locales = {
   how:"So werden die Werte berechnet",method:"Alle Systeme erhalten dieselben synthetischen Transkripte. Für jeden Text teilen wir die Editierdistanz in Zeichen zur nächsten zulässigen Referenz durch deren Länge. Die Tabelle zeigt den Mittelwert. Das Intervall unter dem Beispiel vergleicht das System mit der unveränderten Eingabe. Dafür ziehen wir wiederholt Stichproben aus den Szenariofamilien.",
   limit:"Das Kernset enthält brasilianisches Portugiesisch, Englisch und gemischtsprachige Nachrichten. Deutsch wird separat ausgewertet. Einige Regeln wurden nach Sichtung öffentlicher Beispiele entwickelt. Der Test misst die Textbearbeitung. Er belegt weder die Qualität der Spracherkennung noch die Sicherheit oder eine weltweite Platzierung.",
   protocol:"Testverfahren lesen",data:"Ergebnisse herunterladen",delta:"Differenz zur Eingabe · 95%-Intervall",error:"Daten konnten nicht geladen werden. Seite neu laden.",units:"Prozentpunkte",
-  models:{identity:"Eingabe kopieren","all-edits":"Alle zulässigen Änderungen","all-edits-b":"Änderungen + Prozentregel",native:"Nexos lokal"}
+  models:{identity:"Eingabe kopieren","dizfio-d":"DizFIO D (experimentell, Englisch)","all-edits":"Alle zulässigen Änderungen","all-edits-b":"Änderungen + Prozentregel",native:"Nexos lokal"}
  }
 };
 const codes=["core","pt-BR","en","mixed","de"];

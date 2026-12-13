@@ -48,6 +48,8 @@ Quanto menor a distância média entre a resposta e o texto esperado, melhor. A 
 
 A cópia literal acertou 33 de 102 textos. O DizFIO B acertou 86. Desligar as decisões aprendidas e manter a regra de porcentagem produziu as mesmas 102 respostas. A diferença apareceu nos três pedidos de confirmação, todos da mesma situação. Os exemplos públicos influenciaram o desenvolvimento.
 
-Em alemão, a versão [DizFIO targeted LoRA](../predictions-de/targeted.json) acertou 24 de 34 mensagens e resolveu seis das oito autocorreções. Em uma frase que citava oito cadeiras e três mesas, a pessoa corrigiu a quantidade para seis sem dizer qual item mudou. O editor escolheu seis cadeiras sozinho.
+O [DizFIO D](https://huggingface.co/davia1337/DizFIO) é um adaptador experimental para inglês. Em cada grupo de 34 mensagens, acertou 24 em inglês, 11 em português e 9 com os idiomas misturados. Preservou os 11 textos em inglês que já estavam corretos. Em português, [trocou a interrogação por um ponto](../predictions/dizfio-d.json) em “O café do térreo aceita vale?”. A pergunta virou uma afirmação.
+
+Em alemão, tanto o D quanto o [DizFIO targeted LoRA](../predictions-de/targeted.json) acertaram 24 de 34 mensagens e resolveram seis das oito autocorreções. Em uma frase que citava oito cadeiras e três mesas, a pessoa corrigiu a quantidade para seis sem dizer qual item mudou. Os dois editores escolheram seis cadeiras por conta própria. O D teve a menor distância média observada, mas o intervalo de 95% para a diferença entre os dois inclui zero.
 
 As medições começam com texto pronto. Elas não dizem quanto tempo alguém economizou ao ditar nem como o reconhecimento lidaria com ruído. [Tabela completa](../README.md#core-results) · [Resultados em alemão](../README.md#german-results) · [Código Apache-2.0](../LICENSE) · [Dados CC0](../data/LICENSE)

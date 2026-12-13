@@ -55,13 +55,25 @@ Pair predictions by ID. For each of 5,000 draws, sample 19 families with replace
 
 ## Reproducing inference
 
-All core model runs used the same 102 inputs on one Apple M4 Pro with 24 GiB and macOS 26.7. The [runner](https://github.com/davi-1337/nexo-model/blob/5361a4cac901bfef11e1a72b574f07d8b961768a/uttermark_run.py) fixes the input shuffle at 1337, performs one warm-up and measures one call per message. Model loading and compilation are excluded. Swift reports internal edit time. MLX counts prompt formatting, tokenization and generation. These durations describe that run and exclude speech recognition, delivery and review time.
+All core model runs used the same 102 inputs on one Apple M4 Pro with 24 GiB and macOS 26.7. The [original runner](https://github.com/davi-1337/nexo-model/blob/5361a4cac901bfef11e1a72b574f07d8b961768a/uttermark_run.py) fixes the input shuffle at 1337, performs one warm-up and measures one call per message. Model loading and compilation are excluded. Swift reports internal edit time. MLX counts prompt formatting, tokenization and generation. These durations describe that run and exclude speech recognition, delivery and review time.
 
 The [manifest](../systems.json) records the source, revision or exported source hash, method, hardware and output digest of each system. Swift builds use optimization. The learned edit selector has 134 coefficients. The B policy adds 19 review coefficients and percentage formatting. The two “all edits” runs bypass learned filtering. Compare B to the version with its formatting rule retained.
 
-The MLX runs use greedy generation capped at 96 new tokens. The unadapted models share a [two-example editing prompt](https://github.com/davi-1337/nexo-model/blob/5361a4cac901bfef11e1a72b574f07d8b961768a/evaluate2.py). Adapters use their [training prompt](https://github.com/davi-1337/nexo-model/blob/5361a4cac901bfef11e1a72b574f07d8b961768a/lab.py). These are comparisons of complete configurations. Raw text decoders have no separate review channel. Only the text component of AgenticASR is evaluated.
+The original MLX runs use greedy generation capped at 96 new tokens. The unadapted models share a [two-example editing prompt](https://github.com/davi-1337/nexo-model/blob/5361a4cac901bfef11e1a72b574f07d8b961768a/evaluate2.py). The original adapters use their [training prompt](https://github.com/davi-1337/nexo-model/blob/5361a4cac901bfef11e1a72b574f07d8b961768a/lab.py). These are comparisons of complete configurations. Raw text decoders have no separate review channel. Only the text component of AgenticASR is evaluated.
 
 The included predictions are sufficient for every score. For new inference, use that runner revision and follow its [training and export notes](https://github.com/davi-1337/nexo-model/blob/5361a4cac901bfef11e1a72b574f07d8b961768a/docs/dizfio.md). Its command takes a system ID from the manifest. In the prepared model checkout, the Qwen2.5 example is `uv run --offline --locked python uttermark_run.py q25`. To run the German track, append `--german ../uttermark/data/de.jsonl`. It verifies local weights or Swift exports before evaluation. Experimental adapters that were never released would require retraining. A new run can differ in runtime and output. Preserve its separate digest.
+
+### DizFIO D
+
+The [experimental English adapter](https://huggingface.co/davia1337/DizFIO/tree/c822f6cb0f95de2dd76b9c5321e0188fd445808d) uses a [separate runner](https://github.com/davi-1337/nexo-model/blob/6c0398d789dae0465d64f63d1b60b56ba9741d3f/uttermark_d.py) with the same shuffle, warm-up procedure and timed batch size of one. It keeps its own training prompt and greedy decoding budget of `max(384, prompt tokens + 128)`. The adapter cannot request clarification. Portuguese, mixed and German inputs probe transfer beyond its intended language. Its developers had seen these public test sets before this run.
+
+To rerun D, check out that runner revision in a sibling `nexo-model` repository. Follow the [adapter verification steps](https://github.com/davi-1337/nexo-model/blob/6c0398d789dae0465d64f63d1b60b56ba9741d3f/docs/d.md#research-packaging) and run this from the model repository.
+
+```sh
+HF_HUB_OFFLINE=1 uv run --locked --offline python uttermark_d.py ../uttermark/data --folder .local/check-d
+```
+
+The two prediction files are `.local/v2/uttermark/dizfio-d.json` and `.local/v2/uttermark-de/dizfio-d.json`. Freeze each new digest before scoring. The measured times will differ. All 136 outputs in this release were nonempty and completed within budget. The longest generations used 42 tokens on core and 21 on German.
 
 ## Design notes, 13 December 2026
 
